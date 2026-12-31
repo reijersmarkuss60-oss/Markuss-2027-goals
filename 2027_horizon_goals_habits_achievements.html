@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Horizon — Goals, Habits & Achievements</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            void: {
+              950: '#050507',
+              900: '#09090d',
+              850: '#0f0e17',
+              800: '#13111c',
+              700: '#1d192b',
+              border: '#261f38',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #050507;
+      color: #f4f4f8;
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      background-image: radial-gradient(circle at 15% 0%, rgba(139, 92, 246, 0.08), transparent 40%),
+                        radial-gradient(circle at 85% 15%, rgba(168, 85, 247, 0.06), transparent 35%);
+      background-attachment: fixed;
+    }
+    /* Custom subtle purple scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050507;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #261f38;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #6d28d9;
+    }
+    /* Range slider styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 9999px;
+      background: #1d192b;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -5px;
+      background-color: #a855f7;
+      height: 16px;
+      width: 16px;
+      border-radius: 9999px;
+      border: 2px solid #050507;
+      box-shadow: 0 0 10px rgba(168, 85, 247, 0.55);
+    }
+    .glass-card {
+      background: linear-gradient(180deg, rgba(19, 17, 28, 0.92) 0%, rgba(15, 14, 23, 0.96) 100%);
+      border: 1px solid #261f38;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+    }
+    .tab-active {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(168, 85, 247, 0.14));
+      color: #f5f3ff;
+      border-color: rgba(168, 85, 247, 0.45);
+      box-shadow: 0 0 18px rgba(139, 92, 246, 0.18);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Calendar heatmap day hover */
+    .cal-day {
+      transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+    }
+    .cal-day:hover {
+      transform: scale(1.12);
+      z-index: 10;
+      border-color: #c084fc;
+      box-shadow: 0 0 10px rgba(192, 132, 252, 0.4);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-purple-500/30 selection:text-purple-200">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 border-b border-[#261f38] bg-[#09090d]/85 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-purple-500 via-violet-500 to-fuchsia-500 flex items-center justify-center shadow-lg shadow-purple-500/30">
+            <i data-lucide="compass" class="w-4 h-4 text-white stroke-[2.5]"></i>
+          </div>
+          <div class="leading-tight">
+            <h1 class="text-sm sm:text-base font-semibold tracking-tight text-white">2027 Horizon</h1>
+            <p class="text-[11px] text-purple-300/70 hidden sm:block">Goals, Habits, Calendar & Wins</p>
+          </div>
+        </div>
+
+        <!-- Desktop Navigation Tabs -->
+        <nav class="hidden md:flex items-center gap-1 bg-[#0f0e17] p-1 rounded-xl border border-[#261f38]" id="desktop-nav">
+          <button data-tab="overview" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white border border-transparent transition-all flex items-center gap-1.5">
+            <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i> Overview
+          </button>
+          <button data-tab="goals" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white border border-transparent transition-all flex items-center gap-1.5">
+            <i data-lucide="target" class="w-3.5 h-3.5"></i> Goals
+          </button>
+          <button data-tab="habits" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white border border-transparent transition-all flex items-center gap-1.5">
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Daily Habits
+          </button>
+          <button data-tab="calendar" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white border border-transparent transition-all flex items-center gap-1.5">
+            <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i> 2027 Calendar
+          </button>
+          <button data-tab="achievements" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white border border-transparent transition-all flex items-center gap-1.5">
+            <i data-lucide="trophy" class="w-3.5 h-3.5"></i> Wins Log
+          </button>
+        </nav>
+
+        <!-- Data Actions -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button onclick="openDataModal()" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-[#13111c] hover:bg-[#1d192b] border border-[#261f38] text-xs font-medium text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5" title="Backup, Restore or Sample Data">
+            <i data-lucide="database" class="w-3.5 h-3.5 text-purple-400"></i>
+            <span class="hidden sm:inline">Data</span>
+          </button>
+          <button onclick="quickAddCurrentTab()" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-violet-600 to-purple-500 hover:from-violet-500 hover:to-purple-400 text-white text-xs font-semibold transition-all flex items-center gap-1 shadow-lg shadow-purple-600/25">
+            <i data-lucide="plus" class="w-3.5 h-3.5 stroke-[2.5]"></i>
+            <span>Add New</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Tabs -->
+      <nav class="flex md:hidden items-center gap-1 overflow-x-auto pb-2.5 no-scrollbar" id="mobile-nav">
+        <button data-tab="overview" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 border border-transparent transition-all flex items-center gap-1.5">
+          <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i> Overview
+        </button>
+        <button data-tab="goals" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 border border-transparent transition-all flex items-center gap-1.5">
+          <i data-lucide="target" class="w-3.5 h-3.5"></i> Goals
+        </button>
+        <button data-tab="habits" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 border border-transparent transition-all flex items-center gap-1.5">
+          <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Habits
+        </button>
+        <button data-tab="calendar" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 border border-transparent transition-all flex items-center gap-1.5">
+          <i data-lucide="calendar-days" class="w-3.5 h-3.5"></i> Calendar
+        </button>
+        <button data-tab="achievements" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 border border-transparent transition-all flex items-center gap-1.5">
+          <i data-lucide="trophy" class="w-3.5 h-3.5"></i> Wins Log
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== OVERVIEW TAB ==================== -->
+    <section id="tab-overview" class="tab-panel space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <p class="text-xs font-medium text-purple-400 tracking-wide uppercase mb-1" id="today-date-label">Thursday, Dec 31, 2026</p>
+          <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">Your 2027 Dashboard</h2>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-zinc-400">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#13111c] border border-[#261f38]">
+            <span class="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse"></span>
+            Auto-saved locally
+          </span>
+        </div>
+      </div>
+
+      <!-- Summary KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" id="overview-kpis">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Main Dashboard Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- Quick-Check Today's Habits -->
+        <div class="lg:col-span-2 glass-card rounded-2xl p-5 flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+              <div class="w-7 h-7 rounded-lg bg-purple-500/15 border border-purple-500/30 flex items-center justify-center">
+                <i data-lucide="zap" class="w-3.5 h-3.5 text-purple-400"></i>
+              </div>
+              <h3 class="font-semibold text-white text-sm sm:text-base">Today's Routine</h3>
+            </div>
+            <button onclick="switchTab('habits')" class="text-xs text-zinc-400 hover:text-purple-400 transition-colors flex items-center gap-1">
+              Full tracker <i data-lucide="arrow-right" class="w-3 h-3"></i>
+            </button>
+          </div>
+          <div id="overview-habits-list" class="space-y-2.5 flex-1">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Recent Wins -->
+        <div class="glass-card rounded-2xl p-5 flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+              <div class="w-7 h-7 rounded-lg bg-fuchsia-500/15 border border-fuchsia-500/30 flex items-center justify-center">
+                <i data-lucide="award" class="w-3.5 h-3.5 text-fuchsia-400"></i>
+              </div>
+              <h3 class="font-semibold text-white text-sm sm:text-base">Recent Wins</h3>
+            </div>
+            <button onclick="switchTab('achievements')" class="text-xs text-zinc-400 hover:text-fuchsia-400 transition-colors flex items-center gap-1">
+              View all <i data-lucide="arrow-right" class="w-3 h-3"></i>
+            </button>
+          </div>
+          <div id="overview-wins-list" class="space-y-3 flex-1">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Goals Snapshot -->
+      <div class="glass-card rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2">
+            <div class="w-7 h-7 rounded-lg bg-violet-500/15 border border-violet-500/30 flex items-center justify-center">
+              <i data-lucide="target" class="w-3.5 h-3.5 text-violet-400"></i>
+            </div>
+            <h3 class="font-semibold text-white text-sm sm:text-base">Top 2027 Goals</h3>
+          </div>
+          <button onclick="switchTab('goals')" class="text-xs text-zinc-400 hover:text-violet-400 transition-colors flex items-center gap-1">
+            Manage goals <i data-lucide="arrow-right" class="w-3 h-3"></i>
+          </button>
+        </div>
+        <div id="overview-goals-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GOALS TAB ==================== -->
+    <section id="tab-goals" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-semibold tracking-tight text-white">2027 New Year's Goals</h2>
+          <p class="text-sm text-zinc-400 mt-0.5">Track measurable targets and days left to reach every milestone.</p>
+        </div>
+        <button onclick="openGoalModal()" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-purple-500 hover:from-violet-500 hover:to-purple-400 text-white text-sm font-semibold transition-all flex items-center gap-1.5 shadow-lg shadow-purple-600/25">
+          <i data-lucide="plus" class="w-4 h-4 stroke-[2.5]"></i> New Goal
+        </button>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" id="goal-filters">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Goals Grid -->
+      <div id="goals-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== DAILY HABITS TAB ==================== -->
+    <section id="tab-habits" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-semibold tracking-tight text-white">Daily Habits & Routine</h2>
+          <p class="text-sm text-zinc-400 mt-0.5">Build unstoppable consistency one day at a time.</p>
+        </div>
+        <button onclick="openHabitModal()" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-500 hover:from-purple-500 hover:to-fuchsia-400 text-white text-sm font-semibold transition-all flex items-center gap-1.5 shadow-lg shadow-purple-600/25">
+          <i data-lucide="plus" class="w-4 h-4 stroke-[2.5]"></i> New Habit
+        </button>
+      </div>
+
+      <!-- Today's Completion Bar Card -->
+      <div class="glass-card rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-2.5">
+          <div>
+            <p class="text-xs font-medium text-purple-300/80 uppercase tracking-wider">Today's Progress</p>
+            <p class="text-xl font-semibold text-white mt-0.5" id="habit-today-summary">0 of 0 completed</p>
+          </div>
+          <span class="text-2xl font-bold text-purple-400" id="habit-today-percent">0%</span>
+        </div>
+        <div class="w-full h-2.5 bg-[#1d192b] rounded-full overflow-hidden">
+          <div id="habit-today-bar" class="h-full bg-gradient-to-r from-violet-500 via-purple-500 to-fuchsia-400 rounded-full transition-all duration-500 shadow-[0_0_12px_rgba(168,85,247,0.5)]" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Habits List with 7-Day Matrix -->
+      <div id="habits-container" class="space-y-3">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== ALL-YEAR CALENDAR (2027) TAB ==================== -->
+    <section id="tab-calendar" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-semibold tracking-tight text-white">2027 All-Year Calendar</h2>
+          <p class="text-sm text-zinc-400 mt-0.5">Visualize daily habit intensity, goal deadlines, and wins across the entire year.</p>
+        </div>
+        <!-- Legend -->
+        <div class="flex flex-wrap items-center gap-3 text-[11px] text-zinc-400 bg-[#13111c] px-3 py-2 rounded-xl border border-[#261f38]">
+          <div class="flex items-center gap-1.5">
+            <span>Less</span>
+            <span class="w-3 h-3 rounded bg-[#181524] border border-[#261f38]"></span>
+            <span class="w-3 h-3 rounded bg-purple-900/70 border border-purple-700/60"></span>
+            <span class="w-3 h-3 rounded bg-purple-700/80 border border-purple-500/70"></span>
+            <span class="w-3 h-3 rounded bg-purple-500 border border-purple-300/80"></span>
+            <span>More</span>
+          </div>
+          <span class="text-[#261f38]">|</span>
+          <div class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span> Goal due</div>
+          <div class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span> Win logged</div>
+        </div>
+      </div>
+
+      <!-- Year Progress Card -->
+      <div class="glass-card rounded-2xl p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+          <div>
+            <p class="text-xs font-medium text-purple-400 uppercase tracking-wider">2027 Year Progress</p>
+            <p class="text-lg sm:text-xl font-semibold text-white mt-0.5" id="year-progress-headline">0 days elapsed • 365 days remaining</p>
+          </div>
+          <div class="text-right">
+            <span class="text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-fuchsia-400" id="year-progress-percent">0%</span>
+            <p class="text-[11px] text-zinc-500" id="year-progress-sub">Jan 1 – Dec 31, 2027</p>
+          </div>
+        </div>
+        <div class="w-full h-3 bg-[#1d192b] rounded-full overflow-hidden">
+          <div id="year-progress-bar" class="h-full bg-gradient-to-r from-violet-600 via-purple-500 to-fuchsia-400 rounded-full transition-all duration-700 shadow-[0_0_16px_rgba(168,85,247,0.45)]" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- 12-Month Grid -->
+      <div id="calendar-year-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== ACHIEVEMENTS TAB ==================== -->
+    <section id="tab-achievements" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-semibold tracking-tight text-white">Achievements & Wins Log</h2>
+          <p class="text-sm text-zinc-400 mt-0.5">Celebrate milestones, personal records, and proud moments.</p>
+        </div>
+        <button onclick="openWinModal()" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-gradient-to-r from-fuchsia-600 to-purple-500 hover:from-fuchsia-500 hover:to-purple-400 text-white text-sm font-semibold transition-all flex items-center gap-1.5 shadow-lg shadow-fuchsia-600/25">
+          <i data-lucide="plus" class="w-4 h-4 stroke-[2.5]"></i> Log Achievement
+        </button>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" id="win-filters">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Achievements Timeline / Grid -->
+      <div id="wins-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[#261f38] py-5 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500">
+      <span>2027 Horizon Personal Tracker &bull; All data stored privately in your browser</span>
+      <button onclick="openDataModal()" class="text-purple-400/80 hover:text-purple-300 transition-colors underline underline-offset-2">Export / Import JSON Backup</button>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Day Detail Modal (Calendar) -->
+  <div id="day-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-[#0f0e17] border border-[#261f38] rounded-2xl w-full max-w-md shadow-2xl overflow-hidden max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-[#261f38]">
+        <div>
+          <h3 class="text-base font-semibold text-white" id="day-modal-title">Date</h3>
+          <p class="text-xs text-purple-300/80" id="day-modal-subtitle">Daily snapshot</p>
+        </div>
+        <button onclick="closeModal('day-modal')" class="text-zinc-400 hover:text-white p-1 rounded-lg hover:bg-white/5"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="day-modal-body" class="p-5 space-y-5 overflow-y-auto flex-1">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Goal Modal -->
+  <div id="goal-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-[#0f0e17] border border-[#261f38] rounded-2xl w-full max-w-md shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-[#261f38]">
+        <h3 class="text-base font-semibold text-white" id="goal-modal-title">Add New Goal</h3>
+        <button onclick="closeModal('goal-modal')" class="text-zinc-400 hover:text-white p-1 rounded-lg hover:bg-white/5"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="goal-form" class="p-5 space-y-4">
+        <input type="hidden" id="goal-id" />
+        <div>
+          <label class="block text-xs font-medium text-zinc-400 mb-1.5">Goal Title</label>
+          <input type="text" id="goal-title" required placeholder="e.g., Save €5,000 emergency fund" class="w-full px-3.5 py-2 rounded-xl bg-[#13111c] border border-[#261f38] text-white text-sm focus:outline-none focus:border-purple-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-zinc-400 mb-1.5">Category</label>
+            <select id="goal-category" class="w-full px-3.5 py-2 rounded-xl bg-[#13111c] border border-[#261f38] text-white text-sm focus:outline-none focus:border-purple-500">
+              <option value="Fitness">Fitness</option>
+              <option value="Finance">Finance</option>
+              <option value="Career">Career</option>
+              <option value="Personal">Personal</option>
+              <option value="Learning">Learning</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-zinc-400 mb-1.5">Target Date</label>
+            <input type="date" id="goal-deadline" required class="w-full px-3.5 py-2 rounded-xl bg-[#13111c] border border-[#261f38] text-white text-sm focus:outline-none focus:border-purple-500" />
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-zinc-400 mb-1.5">Current</label>
+            <input type="number" step="any" id="goal-current" min="0" value="0" required class="w-full px-3.5 py-2 rounded-xl bg-[#13111c] border border-[#261f38] text-white text-sm focus:outline-none focus:border-purple-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-zinc-400 mb-1.5">Target</label>
+            <input type="number" step="any" id="goal-target" min="1" value="100" required class="w-full px-3.5 py-2 rounded-xl bg-[#13111c] border border-[#261f38] text-white text-sm focus:outline-none focus:border-purple-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-zinc-400 mb-1.5">Unit</label>
+            <input type="text" id="goal-unit" placeholder="%, €, km" value="%" class="w-full px-3.5 py-2 rounded-xl bg-[#13111c] border border-[#261f38] text-white text-sm focus:outline-none focus:border-purple-500" />
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('goal-modal')" class="px-4 py-2 rounded-xl bg-[#1d192b] hover:bg-[#2a243d] text-zinc-300 text-sm font-medium transition-colors">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-purple-500 hover:from-violet-500 hover:to-purple-400 text-white text-sm font-semibold transition-colors">Save Goal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Habit Modal -->
+  <div id="habit-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-[#0f0e17] border border-[#261f38] rounded-2xl w-full max-w-md shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-[#261f38]">
+        <h3 class="text-base font-semibold text-white" id="habit-modal-title">Add Daily Habit</h3>
+        <button onclick="closeModal('habit-modal')" class="text-zinc-400 hover:text-white p-1 rounded-lg hover:bg-white/5"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="habit-form" class="p-5 space-y-4">
+        <input type="hidden" id="habit-id" />
+        <div>
+          <label class="block text-xs font-medium text-zinc-400 mb-1.5">Habit Name</label>
+          <input type="text" id="habit-title" required placeholder="e.g., Read 20 minutes" class="w-full px-3.5 py-2 rounded-xl bg-[#13111c] border border-[#261f38] text-white text-sm focus:outline-none focus:border-purple-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-zinc-400 mb-1.5">Time of Day / Routine</label>
+          <select id="habit-time" class="w-full px-3.5 py-2 rounded-xl bg-[#13111c] border border-[#261f38] text-white text-sm focus:outline-none focus:border-purple-500">
+            <option value="Morning">Morning</option>
+            <option value="Afternoon">Afternoon</option>
+            <option value="Evening">Evening</option>
+            <option value="Anytime">Anytime</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('habit-modal')" class="px-4 py-2 rounded-xl bg-[#1d192b] hover:bg-[#2a243d] text-zinc-300 text-sm font-medium transition-colors">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-fuchsia-500 hover:from-purple-500 hover:to-fuchsia-400 text-white text-sm font-semibold transition-colors">Save Habit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Achievement / Win Modal -->
+  <div id="win-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-[#0f0e17] border border-[#261f38] rounded-2xl w-full max-w-md shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-[#261f38]">
+        <h3 class="text-base font-semibold text-white" id="win-modal-title">Log Achievement</h3>
+        <button onclick="closeModal('win-modal')" class="text-zinc-400 hover:text-white p-1 rounded-lg hover:bg-white/5"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="win-form" class="p-5 space-y-4">
+        <input type="hidden" id="win-id" />
+        <div>
+          <label class="block text-xs font-medium text-zinc-400 mb-1.5">Achievement Title</label>
+          <input type="text" id="win-title" required placeholder="e.g., Ran my first 10K without stopping!" class="w-full px-3.5 py-2 rounded-xl bg-[#13111c] border border-[#261f38] text-white text-sm focus:outline-none focus:border-purple-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-zinc-400 mb-1.5">Category</label>
+            <select id="win-category" class="w-full px-3.5 py-2 rounded-xl bg-[#13111c] border border-[#261f38] text-white text-sm focus:outline-none focus:border-purple-500">
+              <option value="Fitness">Fitness</option>
+              <option value="Finance">Finance</option>
+              <option value="Career">Career</option>
+              <option value="Personal">Personal</option>
+              <option value="Learning">Learning</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-zinc-400 mb-1.5">Date</label>
+            <input type="date" id="win-date" required class="w-full px-3.5 py-2 rounded-xl bg-[#13111c] border border-[#261f38] text-white text-sm focus:outline-none focus:border-purple-500" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-zinc-400 mb-1.5">Notes / Reflection (optional)</label>
+          <textarea id="win-note" rows="3" placeholder="How did it feel? What helped you achieve this?" class="w-full px-3.5 py-2 rounded-xl bg-[#13111c] border border-[#261f38] text-white text-sm focus:outline-none focus:border-purple-500 resize-none"></textarea>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('win-modal')" class="px-4 py-2 rounded-xl bg-[#1d192b] hover:bg-[#2a243d] text-zinc-300 text-sm font-medium transition-colors">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-gradient-to-r from-fuchsia-600 to-purple-500 hover:from-fuchsia-500 hover:to-purple-400 text-white text-sm font-semibold transition-colors">Save Win</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Data Management Modal -->
+  <div id="data-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-[#0f0e17] border border-[#261f38] rounded-2xl w-full max-w-md shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-[#261f38]">
+        <h3 class="text-base font-semibold text-white">Data & Backup</h3>
+        <button onclick="closeModal('data-modal')" class="text-zinc-400 hover:text-white p-1 rounded-lg hover:bg-white/5"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="p-5 space-y-3">
+        <p class="text-xs text-zinc-400 leading-relaxed mb-2">Your goals, daily habits, and achievements are automatically saved to your browser's LocalStorage. Use these tools to back up or transfer your data.</p>
+
+        <button onclick="exportData()" class="w-full flex items-center justify-between p-3.5 rounded-xl bg-[#13111c] hover:bg-[#1d192b] border border-[#261f38] transition-colors text-left">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-purple-500/15 text-purple-400 flex items-center justify-center"><i data-lucide="download" class="w-4 h-4"></i></div>
+            <div>
+              <p class="text-sm font-medium text-white">Export JSON Backup</p>
+              <p class="text-xs text-zinc-400">Download a copy of all your data</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-500"></i>
+        </button>
+
+        <label class="w-full flex items-center justify-between p-3.5 rounded-xl bg-[#13111c] hover:bg-[#1d192b] border border-[#261f38] transition-colors text-left cursor-pointer">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-violet-500/15 text-violet-400 flex items-center justify-center"><i data-lucide="upload" class="w-4 h-4"></i></div>
+            <div>
+              <p class="text-sm font-medium text-white">Import JSON Backup</p>
+              <p class="text-xs text-zinc-400">Restore from a previously saved file</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-500"></i>
+          <input type="file" accept=".json" onchange="importData(event)" class="hidden" />
+        </label>
+
+        <button onclick="loadSampleData(true)" class="w-full flex items-center justify-between p-3.5 rounded-xl bg-[#13111c] hover:bg-[#1d192b] border border-[#261f38] transition-colors text-left">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-fuchsia-500/15 text-fuchsia-400 flex items-center justify-center"><i data-lucide="sparkles" class="w-4 h-4"></i></div>
+            <div>
+              <p class="text-sm font-medium text-white">Load 2027 Sample Data</p>
+              <p class="text-xs text-zinc-400">Populate with example goals, deadlines & habits</p>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-zinc-500"></i>
+        </button>
+
+        <button onclick="clearAllData()" class="w-full flex items-center justify-between p-3.5 rounded-xl bg-rose-500/5 hover:bg-rose-500/10 border border-rose-500/20 transition-colors text-left">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-rose-500/15 text-rose-400 flex items-center justify-center"><i data-lucide="trash-2" class="w-4 h-4"></i></div>
+            <div>
+              <p class="text-sm font-medium text-rose-300">Clear All Data</p>
+              <p class="text-xs text-rose-400/70">Start completely fresh</p>
+            </div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-[#13111c] border border-purple-500/35 text-white text-xs font-medium shadow-2xl shadow-purple-900/30 transform translate-y-16 opacity-0 transition-all duration-300 flex items-center gap-2 pointer-events-none">
+    <i data-lucide="check-circle" class="w-4 h-4 text-purple-400"></i>
+    <span id="toast-message">Saved</span>
+  </div>
+
+  <script>
+    // ==================== STATE & STORAGE ====================
+    const STORAGE_KEY = 'horizon_2027_tracker_v2';
+    const CATEGORIES = ['All', 'Fitness', 'Finance', 'Career', 'Personal', 'Learning'];
+
+    const CATEGORY_STYLES = {
+      Fitness: 'bg-purple-500/15 text-purple-300 border-purple-500/30',
+      Finance: 'bg-violet-500/15 text-violet-300 border-violet-500/30',
+      Career: 'bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/30',
+      Personal: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
+      Learning: 'bg-pink-500/15 text-pink-300 border-pink-500/30',
+    };
+
+    let activeTab = 'overview';
+    let goalFilter = 'All';
+    let winFilter = 'All';
+    let selectedCalendarDate = null;
+    let state = {
+      goals: [],
+      habits: [],
+      achievements: []
+    };
+
+    function getTodayISO() {
+      const d = new Date();
+      return formatDateLocalISO(d);
+    }
+
+    function formatDateLocalISO(d) {
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    }
+
+    function getLast7Days() {
+      const days = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        days.push({
+          iso: formatDateLocalISO(d),
+          label: d.toLocaleDateString('en-US', { weekday: 'narrow' }),
+          shortDate: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+          isToday: i === 0
+        });
+      }
+      return days;
+    }
+
+    // Calculate Days Left badge HTML & metadata for any goal
+    function getDaysLeftBadge(deadlineISO, isCompleted) {
+      if (isCompleted) {
+        return {
+          text: 'Completed',
+          cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+          icon: 'check-circle-2'
+        };
+      }
+      if (!deadlineISO) {
+        return {
+          text: 'No deadline',
+          cls: 'bg-zinc-800/70 text-zinc-400 border-white/10',
+          icon: 'calendar'
+        };
+      }
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const [y, m, d] = deadlineISO.split('-').map(Number);
+      const target = new Date(y, m - 1, d);
+      target.setHours(0, 0, 0, 0);
+      const diffDays = Math.round((target - today) / (1000 * 60 * 60 * 24));
+
+      if (diffDays < 0) {
+        const abs = Math.abs(diffDays);
+        return {
+          text: `Overdue by ${abs} ${abs === 1 ? 'day' : 'days'}`,
+          cls: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+          icon: 'alert-circle'
+        };
+      }
+      if (diffDays === 0) {
+        return {
+          text: 'Due today',
+          cls: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+          icon: 'clock'
+        };
+      }
+      if (diffDays <= 14) {
+        return {
+          text: `${diffDays} ${diffDays === 1 ? 'day' : 'days'} left`,
+          cls: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+          icon: 'clock'
+        };
+      }
+      return {
+        text: `${diffDays} days left`,
+        cls: 'bg-purple-500/15 text-purple-200 border-purple-500/35',
+        icon: 'hourglass'
+      };
+    }
+
+    function generateSampleData() {
+      const days = getLast7Days().map(d => d.iso);
+      return {
+        goals: [
+          { id: 'g1', title: 'Complete 30-day digital detox', category: 'Personal', current: 10, target: 30, unit: 'days', deadline: '2027-01-12' },
+          { id: 'g2', title: 'Ship 3 personal portfolio projects', category: 'Career', current: 1, target: 3, unit: 'projects', deadline: '2027-05-15' },
+          { id: 'g3', title: 'Build €6,000 emergency fund', category: 'Finance', current: 1850, target: 6000, unit: '€', deadline: '2027-08-31' },
+          { id: 'g4', title: 'Read 24 non-fiction & fiction books', category: 'Learning', current: 3, target: 24, unit: 'books', deadline: '2027-11-30' },
+          { id: 'g5', title: 'Run 500 kilometers in 2027', category: 'Fitness', current: 42, target: 500, unit: 'km', deadline: '2027-12-31' }
+        ],
+        habits: [
+          {
+            id: 'h1',
+            title: 'Drink 2L of water',
+            time: 'Morning',
+            history: {
+              [days[0]]: true, [days[1]]: true, [days[2]]: true, [days[3]]: true, [days[4]]: true, [days[5]]: true, [days[6]]: true,
+              '2027-01-01': true, '2027-01-02': true, '2027-01-03': true, '2027-01-04': true, '2027-01-05': true, '2027-01-06': true
+            }
+          },
+          {
+            id: 'h2',
+            title: '30 min workout or brisk walk',
+            time: 'Morning',
+            history: {
+              [days[0]]: true, [days[2]]: true, [days[3]]: true, [days[5]]: true, [days[6]]: true,
+              '2027-01-01': true, '2027-01-03': true, '2027-01-05': true
+            }
+          },
+          {
+            id: 'h3',
+            title: 'Deep work session (90 min)',
+            time: 'Afternoon',
+            history: {
+              [days[1]]: true, [days[2]]: true, [days[4]]: true, [days[5]]: true,
+              '2027-01-02': true, '2027-01-04': true, '2027-01-06': true
+            }
+          },
+          {
+            id: 'h4',
+            title: 'Read 20 pages before bed',
+            time: 'Evening',
+            history: {
+              [days[0]]: true, [days[1]]: true, [days[2]]: true, [days[3]]: true, [days[4]]: true, [days[5]]: true,
+              '2027-01-01': true, '2027-01-02': true, '2027-01-05': true
+            }
+          },
+          {
+            id: 'h5',
+            title: 'Write 1 daily win in journal',
+            time: 'Evening',
+            history: {
+              [days[3]]: true, [days[4]]: true, [days[5]]: true, [days[6]]: true,
+              '2027-01-01': true, '2027-01-05': true, '2027-01-06': true
+            }
+          }
+        ],
+        achievements: [
+          { id: 'w1', title: 'Mapped out full 2027 vision & goals', category: 'Personal', date: '2027-01-01', note: 'Set realistic measurable milestones across all 5 life areas.' },
+          { id: 'w2', title: 'First 7-day hydration streak', category: 'Fitness', date: '2027-01-07', note: 'Kept a water bottle at my desk every single day.' },
+          { id: 'w3', title: 'Automated monthly savings transfer', category: 'Finance', date: '2027-01-15', note: 'Set up an automatic transfer on payday so saving happens effortlessly.' }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('horizon_2027_tracker_v1');
+        if (raw) {
+          state = JSON.parse(raw);
+          if (!state.goals) state.goals = [];
+          if (!state.habits) state.habits = [];
+          if (!state.achievements) state.achievements = [];
+        } else {
+          state = generateSampleData();
+          saveState();
+        }
+      } catch (e) {
+        console.error('Failed to load state', e);
+        state = generateSampleData();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('Failed to save state', e);
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('translate-y-16', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-16', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2400);
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`tab-${tab}`).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tab) {
+          btn.classList.add('tab-active');
+        } else {
+          btn.classList.remove('tab-active');
+        }
+      });
+      renderAll();
+    }
+
+    function quickAddCurrentTab() {
+      if (activeTab === 'habits') openHabitModal();
+      else if (activeTab === 'achievements') openWinModal();
+      else openGoalModal();
+    }
+
+    // ==================== CALCULATIONS ====================
+    function calcHabitStreak(habit) {
+      let streak = 0;
+      const d = new Date();
+      const todayISO = formatDateLocalISO(d);
+      if (!habit.history || !habit.history[todayISO]) {
+        d.setDate(d.getDate() - 1);
+      }
+      for (let i = 0; i < 365; i++) {
+        const iso = formatDateLocalISO(d);
+        if (habit.history && habit.history[iso]) {
+          streak++;
+          d.setDate(d.getDate() - 1);
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    function calcOverallGoalProgress() {
+      if (state.goals.length === 0) return 0;
+      const sum = state.goals.reduce((acc, g) => {
+        const pct = g.target > 0 ? Math.min(100, Math.round((g.current / g.target) * 100)) : 0;
+        return acc + pct;
+      }, 0);
+      return Math.round(sum / state.goals.length);
+    }
+
+    function calcTodayHabitRate() {
+      if (state.habits.length === 0) return { done: 0, total: 0, pct: 0 };
+      const today = getTodayISO();
+      const done = state.habits.filter(h => h.history && h.history[today]).length;
+      return { done, total: state.habits.length, pct: Math.round((done / state.habits.length) * 100) };
+    }
+
+    function calcHabitRateForDate(iso) {
+      if (state.habits.length === 0) return { done: 0, total: 0, rate: 0 };
+      const done = state.habits.filter(h => h.history && h.history[iso]).length;
+      return { done, total: state.habits.length, rate: done / state.habits.length };
+    }
+
+    // ==================== RENDER FUNCTIONS ====================
+    function renderAll() {
+      renderOverview();
+      renderGoals();
+      renderHabits();
+      renderCalendar();
+      renderWins();
+      lucide.createIcons();
+    }
+
+    function renderOverview() {
+      const todayFormatted = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' });
+      document.getElementById('today-date-label').textContent = todayFormatted;
+
+      const overallGoalPct = calcOverallGoalProgress();
+      const habitStats = calcTodayHabitRate();
+      const bestStreak = state.habits.reduce((max, h) => Math.max(max, calcHabitStreak(h)), 0);
+      const totalWins = state.achievements.length;
+
+      // KPIs
+      document.getElementById('overview-kpis').innerHTML = `
+        <div class="glass-card rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-medium text-zinc-400">Goal Progress</span>
+            <i data-lucide="target" class="w-4 h-4 text-violet-400"></i>
+          </div>
+          <p class="text-2xl sm:text-3xl font-bold text-white">${overallGoalPct}%</p>
+          <p class="text-xs text-zinc-500 mt-1">${state.goals.length} active goals</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-medium text-zinc-400">Today's Habits</span>
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-purple-400"></i>
+          </div>
+          <p class="text-2xl sm:text-3xl font-bold text-white">${habitStats.pct}%</p>
+          <p class="text-xs text-zinc-500 mt-1">${habitStats.done} of ${habitStats.total} done</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-medium text-zinc-400">Best Streak</span>
+            <i data-lucide="flame" class="w-4 h-4 text-fuchsia-400"></i>
+          </div>
+          <p class="text-2xl sm:text-3xl font-bold text-white">${bestStreak} <span class="text-sm font-normal text-zinc-400">days</span></p>
+          <p class="text-xs text-zinc-500 mt-1">Keep the momentum</p>
+        </div>
+        <div class="glass-card rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-medium text-zinc-400">Wins Logged</span>
+            <i data-lucide="trophy" class="w-4 h-4 text-amber-300"></i>
+          </div>
+          <p class="text-2xl sm:text-3xl font-bold text-white">${totalWins}</p>
+          <p class="text-xs text-zinc-500 mt-1">Milestones celebrated</p>
+        </div>
+      `;
+
+      // Quick-check Today's Habits
+      const todayISO = getTodayISO();
+      const habitsEl = document.getElementById('overview-habits-list');
+      if (state.habits.length === 0) {
+        habitsEl.innerHTML = `<div class="text-center py-8 text-zinc-500 text-sm">No daily habits yet. <button onclick="openHabitModal()" class="text-purple-400 underline">Add your first habit</button>.</div>`;
+      } else {
+        habitsEl.innerHTML = state.habits.map(h => {
+          const done = h.history && h.history[todayISO];
+          const streak = calcHabitStreak(h);
+          return `
+            <button onclick="toggleHabitDay('${h.id}', '${todayISO}')" class="w-full flex items-center justify-between p-3 rounded-xl border transition-all text-left ${done ? 'bg-purple-500/15 border-purple-500/35 shadow-[0_0_12px_rgba(168,85,247,0.12)]' : 'bg-[#0f0e17]/80 border-[#261f38] hover:border-purple-500/40'}">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-5 h-5 rounded-md flex items-center justify-center border transition-colors shrink-0 ${done ? 'bg-purple-500 border-purple-300 text-white' : 'border-zinc-600 text-transparent'}">
+                  <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>
+                </div>
+                <div class="truncate">
+                  <p class="text-sm font-medium truncate ${done ? 'text-purple-200/80 line-through' : 'text-white'}">${escapeHtml(h.title)}</p>
+                  <p class="text-[11px] text-zinc-500">${escapeHtml(h.time)}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1 text-xs shrink-0 ${streak > 0 ? 'text-fuchsia-400' : 'text-zinc-600'}">
+                <i data-lucide="flame" class="w-3.5 h-3.5"></i>
+                <span class="font-semibold">${streak}</span>
+              </div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      // Recent Wins
+      const winsEl = document.getElementById('overview-wins-list');
+      const recentWins = [...state.achievements].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
+      if (recentWins.length === 0) {
+        winsEl.innerHTML = `<div class="text-center py-8 text-zinc-500 text-sm">No wins logged yet. <button onclick="openWinModal()" class="text-fuchsia-400 underline">Log a win</button>.</div>`;
+      } else {
+        winsEl.innerHTML = recentWins.map(w => `
+          <div class="p-3 rounded-xl bg-[#0f0e17]/80 border border-[#261f38]">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[10px] font-medium px-2 py-0.5 rounded-full border ${CATEGORY_STYLES[w.category] || CATEGORY_STYLES.Personal}">${w.category}</span>
+              <span class="text-[11px] text-zinc-500">${w.date}</span>
+            </div>
+            <p class="text-sm font-medium text-white leading-snug">${escapeHtml(w.title)}</p>
+          </div>
+        `).join('');
+      }
+
+      // Top Goals with Days Left Countdown Badge
+      const goalsEl = document.getElementById('overview-goals-grid');
+      if (state.goals.length === 0) {
+        goalsEl.innerHTML = `<div class="col-span-full text-center py-8 text-zinc-500 text-sm">No goals added yet. <button onclick="openGoalModal()" class="text-purple-400 underline">Create a 2027 goal</button>.</div>`;
+      } else {
+        goalsEl.innerHTML = state.goals.slice(0, 3).map(g => {
+          const pct = g.target > 0 ? Math.min(100, Math.round((g.current / g.target) * 100)) : 0;
+          const badge = getDaysLeftBadge(g.deadline, pct >= 100);
+          return `
+            <div class="p-4 rounded-xl bg-[#0f0e17]/80 border border-[#261f38] flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
+                  <span class="text-[10px] font-medium px-2 py-0.5 rounded-full border ${CATEGORY_STYLES[g.category] || CATEGORY_STYLES.Personal}">${g.category}</span>
+                  <span class="text-[10px] font-medium px-2 py-0.5 rounded-full border inline-flex items-center gap-1 ${badge.cls}">
+                    <i data-lucide="${badge.icon}" class="w-2.5 h-2.5"></i>${badge.text}
+                  </span>
+                </div>
+                <p class="text-sm font-medium text-white">${escapeHtml(g.title)}</p>
+              </div>
+              <div>
+                <div class="flex items-center justify-between text-[11px] mb-1.5">
+                  <span class="text-zinc-400">${g.current} / ${g.target} ${escapeHtml(g.unit || '')}</span>
+                  <span class="font-semibold ${pct >= 100 ? 'text-emerald-400' : 'text-purple-300'}">${pct}%</span>
+                </div>
+                <div class="w-full h-1.5 bg-[#1d192b] rounded-full overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-violet-500 via-purple-500 to-fuchsia-400 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function renderGoals() {
+      // Filter pills
+      document.getElementById('goal-filters').innerHTML = CATEGORIES.map(cat => `
+        <button onclick="goalFilter='${cat}'; renderGoals(); lucide.createIcons();" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors ${goalFilter === cat ? 'bg-purple-500 text-white border-purple-400 shadow-lg shadow-purple-500/25' : 'bg-[#13111c] text-zinc-400 border-[#261f38] hover:text-white'}">${cat}</button>
+      `).join('');
+
+      const filtered = goalFilter === 'All' ? state.goals : state.goals.filter(g => g.category === goalFilter);
+      const container = document.getElementById('goals-container');
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-10 text-center text-zinc-500 text-sm">No goals found in this category. Click <strong class="text-white">New Goal</strong> to add one.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(g => {
+        const pct = g.target > 0 ? Math.min(100, Math.round((g.current / g.target) * 100)) : 0;
+        const done = pct >= 100;
+        const badge = getDaysLeftBadge(g.deadline, done);
+        return `
+          <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-2.5">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full border ${CATEGORY_STYLES[g.category] || CATEGORY_STYLES.Personal}">${g.category}</span>
+                  <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full border inline-flex items-center gap-1 ${badge.cls}">
+                    <i data-lucide="${badge.icon}" class="w-3 h-3"></i>${badge.text}
+                  </span>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button onclick="openGoalModal('${g.id}')" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-purple-500/15 transition-colors" title="Edit"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                  <button onclick="deleteGoal('${g.id}')" class="p-1.5 rounded-lg text-zinc-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors" title="Delete"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                </div>
+              </div>
+              <h3 class="text-base font-semibold text-white">${escapeHtml(g.title)}</h3>
+              <p class="text-xs text-zinc-400 mt-1 flex items-center gap-1.5"><i data-lucide="calendar" class="w-3 h-3 text-purple-400"></i> Target date: <span class="text-zinc-300 font-medium">${g.deadline}</span></p>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-zinc-300 font-medium">${g.current} / ${g.target} ${escapeHtml(g.unit || '')}</span>
+                <span class="font-semibold ${done ? 'text-emerald-400' : 'text-purple-300'}">${pct}%</span>
+              </div>
+              <div class="w-full h-2 bg-[#1d192b] rounded-full overflow-hidden">
+                <div class="h-full ${done ? 'bg-emerald-500' : 'bg-gradient-to-r from-violet-500 via-purple-500 to-fuchsia-400'} rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+              </div>
+              <input type="range" min="0" max="${g.target}" step="any" value="${Math.min(g.current, g.target)}" oninput="updateGoalProgress('${g.id}', this.value)" class="w-full" />
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <div class="flex items-center gap-1.5">
+                  <button onclick="stepGoal('${g.id}', -1)" class="px-2.5 py-1 rounded-lg bg-[#1d192b] hover:bg-[#2b2440] text-xs text-zinc-200 font-medium transition-colors">-1</button>
+                  <button onclick="stepGoal('${g.id}', 1)" class="px-2.5 py-1 rounded-lg bg-[#1d192b] hover:bg-[#2b2440] text-xs text-purple-300 font-medium transition-colors">+1</button>
+                </div>
+                ${!done
+                  ? `<button onclick="completeGoal('${g.id}')" class="px-3 py-1 rounded-lg bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/35 text-purple-200 text-xs font-medium transition-colors">Mark Complete</button>`
+                  : `<span class="text-xs text-emerald-400 flex items-center gap-1 font-medium"><i data-lucide="check-circle" class="w-3.5 h-3.5"></i> Goal Reached!</span>`
+                }
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderHabits() {
+      const stats = calcTodayHabitRate();
+      document.getElementById('habit-today-summary').textContent = `${stats.done} of ${stats.total} completed`;
+      document.getElementById('habit-today-percent').textContent = `${stats.pct}%`;
+      document.getElementById('habit-today-bar').style.width = `${stats.pct}%`;
+
+      const last7 = getLast7Days();
+      const container = document.getElementById('habits-container');
+
+      if (state.habits.length === 0) {
+        container.innerHTML = `<div class="glass-card rounded-2xl p-10 text-center text-zinc-500 text-sm">No daily habits yet. Click <strong class="text-white">New Habit</strong> to build your 2027 routine.</div>`;
+        return;
+      }
+
+      container.innerHTML = state.habits.map(h => {
+        const streak = calcHabitStreak(h);
+        const todayISO = getTodayISO();
+        const doneToday = h.history && h.history[todayISO];
+        return `
+          <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5 min-w-0">
+              <button onclick="toggleHabitDay('${h.id}', '${todayISO}')" class="w-7 h-7 rounded-lg flex items-center justify-center border-2 transition-all shrink-0 ${doneToday ? 'bg-purple-500 border-purple-300 text-white shadow-lg shadow-purple-500/30' : 'border-zinc-600 hover:border-purple-400 text-transparent'}">
+                <i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>
+              </button>
+              <div class="min-w-0">
+                <h3 class="text-sm sm:text-base font-medium truncate ${doneToday ? 'text-purple-200/80 line-through' : 'text-white'}">${escapeHtml(h.title)}</h3>
+                <div class="flex items-center gap-3 mt-0.5 text-xs text-zinc-400">
+                  <span>${escapeHtml(h.time)}</span>
+                  <span class="flex items-center gap-1 ${streak > 0 ? 'text-fuchsia-400 font-medium' : 'text-zinc-500'}">
+                    <i data-lucide="flame" class="w-3.5 h-3.5"></i> ${streak} day streak
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-end gap-4">
+              <!-- 7-Day Matrix -->
+              <div class="flex items-center gap-1.5">
+                ${last7.map(d => {
+                  const isChecked = h.history && h.history[d.iso];
+                  return `
+                    <button onclick="toggleHabitDay('${h.id}', '${d.iso}')" title="${d.shortDate}" class="flex flex-col items-center gap-1 group">
+                      <span class="text-[10px] ${d.isToday ? 'text-purple-300 font-semibold' : 'text-zinc-500'}">${d.label}</span>
+                      <span class="w-6 h-6 rounded-md flex items-center justify-center border transition-all ${isChecked ? 'bg-purple-500/30 border-purple-400 text-purple-200 shadow-[0_0_8px_rgba(168,85,247,0.3)]' : 'bg-[#09090d] border-[#261f38] text-transparent group-hover:border-purple-500/50'}">
+                        <i data-lucide="check" class="w-3 h-3 stroke-[3]"></i>
+                      </span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="flex items-center gap-1 border-l border-[#261f38] pl-3">
+                <button onclick="openHabitModal('${h.id}')" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-purple-500/15 transition-colors" title="Edit"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                <button onclick="deleteHabit('${h.id}')" class="p-1.5 rounded-lg text-zinc-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors" title="Delete"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCalendar() {
+      // Year progress calculation for 2027 (365 days)
+      const now = new Date();
+      const start2027 = new Date(2027, 0, 1);
+      const end2027 = new Date(2027, 11, 31, 23, 59, 59);
+      const totalDays2027 = 365;
+      let elapsedDays = 0;
+      let remainingDays = totalDays2027;
+      let pct = 0;
+
+      if (now >= start2027 && now <= end2027) {
+        const diffMs = now - start2027;
+        elapsedDays = Math.min(totalDays2027, Math.floor(diffMs / (1000 * 60 * 60 * 24)) + 1);
+        remainingDays = Math.max(0, totalDays2027 - elapsedDays);
+        pct = ((elapsedDays / totalDays2027) * 100).toFixed(1);
+      } else if (now > end2027) {
+        elapsedDays = totalDays2027;
+        remainingDays = 0;
+        pct = 100;
+      }
+
+      const headlineEl = document.getElementById('year-progress-headline');
+      if (now < start2027) {
+        const daysUntil = Math.ceil((start2027 - now) / (1000 * 60 * 60 * 24));
+        headlineEl.textContent = `2027 begins in ${daysUntil} ${daysUntil === 1 ? 'day' : 'days'} • ${totalDays2027} days ahead`;
+      } else {
+        headlineEl.textContent = `${elapsedDays} ${elapsedDays === 1 ? 'day' : 'days'} elapsed • ${remainingDays} ${remainingDays === 1 ? 'day' : 'days'} remaining in 2027`;
+      }
+      document.getElementById('year-progress-percent').textContent = `${pct}%`;
+      document.getElementById('year-progress-bar').style.width = `${pct}%`;
+
+      // Pre-index goals & achievements by date
+      const goalsByDate = {};
+      state.goals.forEach(g => {
+        if (!g.deadline) return;
+        if (!goalsByDate[g.deadline]) goalsByDate[g.deadline] = [];
+        goalsByDate[g.deadline].push(g);
+      });
+      const winsByDate = {};
+      state.achievements.forEach(w => {
+        if (!w.date) return;
+        if (!winsByDate[w.date]) winsByDate[w.date] = [];
+        winsByDate[w.date].push(w);
+      });
+
+      const monthNames = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'
+      ];
+      const weekdayHeaders = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+      const todayISO = getTodayISO();
+
+      const grid = document.getElementById('calendar-year-grid');
+      grid.innerHTML = monthNames.map((name, monthIdx) => {
+        const firstDay = new Date(2027, monthIdx, 1);
+        const daysInMonth = new Date(2027, monthIdx + 1, 0).getDate();
+        // Convert JS Sunday=0..Saturday=6 into Monday=0..Sunday=6
+        const startOffset = (firstDay.getDay() + 6) % 7;
+
+        let cellsHtml = '';
+        for (let i = 0; i < startOffset; i++) {
+          cellsHtml += `<div></div>`;
+        }
+
+        let monthGoalsCount = 0;
+        let monthWinsCount = 0;
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const iso = `2027-${String(monthIdx + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+          const { done, total, rate } = calcHabitRateForDate(iso);
+          const hasGoal = Boolean(goalsByDate[iso]);
+          const hasWin = Boolean(winsByDate[iso]);
+          if (hasGoal) monthGoalsCount += goalsByDate[iso].length;
+          if (hasWin) monthWinsCount += winsByDate[iso].length;
+
+          let bgClass = 'bg-[#181524] border-[#261f38] text-zinc-400';
+          if (done > 0) {
+            if (rate >= 0.85) bgClass = 'bg-purple-500 border-purple-300/80 text-white font-semibold shadow-[0_0_8px_rgba(168,85,247,0.45)]';
+            else if (rate >= 0.5) bgClass = 'bg-purple-700/80 border-purple-500/70 text-purple-50 font-medium';
+            else bgClass = 'bg-purple-900/75 border-purple-700/60 text-purple-200';
+          }
+
+          const isTodayRing = iso === todayISO ? 'ring-2 ring-fuchsia-400 ring-offset-1 ring-offset-[#0f0e17]' : '';
+          const titleText = `${iso} • Habits: ${done}/${total}${hasGoal ? ' • Goal Due' : ''}${hasWin ? ' • Win Logged' : ''}`;
+
+          cellsHtml += `
+            <button onclick="openDayModal('${iso}')" title="${titleText}" class="cal-day relative h-7 w-full rounded-md border text-[10px] flex flex-col items-center justify-center ${bgClass} ${isTodayRing}">
+              <span>${day}</span>
+              ${(hasGoal || hasWin) ? `
+                <span class="absolute bottom-0.5 flex items-center gap-0.5">
+                  ${hasGoal ? `<span class="w-1 h-1 rounded-full bg-rose-400"></span>` : ''}
+                  ${hasWin ? `<span class="w-1 h-1 rounded-full bg-amber-300"></span>` : ''}
+                </span>
+              ` : ''}
+            </button>
+          `;
+        }
+
+        return `
+          <div class="glass-card rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-semibold text-white">${name} <span class="text-zinc-500 font-normal">2027</span></h3>
+              <div class="flex items-center gap-1.5 text-[10px]">
+                ${monthGoalsCount > 0 ? `<span class="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/25">${monthGoalsCount} due</span>` : ''}
+                ${monthWinsCount > 0 ? `<span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/25">${monthWinsCount} win${monthWinsCount > 1 ? 's' : ''}</span>` : ''}
+              </div>
+            </div>
+            <div class="grid grid-cols-7 gap-1 mb-1 text-center text-[9px] font-medium text-zinc-500">
+              ${weekdayHeaders.map(w => `<span>${w}</span>`).join('')}
+            </div>
+            <div class="grid grid-cols-7 gap-1">
+              ${cellsHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openDayModal(iso) {
+      selectedCalendarDate = iso;
+      const [y, m, d] = iso.split('-').map(Number);
+      const dateObj = new Date(y, m - 1, d);
+      const niceDate = dateObj.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+      const { done, total } = calcHabitRateForDate(iso);
+
+      document.getElementById('day-modal-title').textContent = niceDate;
+      document.getElementById('day-modal-subtitle').textContent = `${done} of ${total} habits completed`;
+
+      const goalsDue = state.goals.filter(g => g.deadline === iso);
+      const winsLogged = state.achievements.filter(w => w.date === iso);
+
+      let bodyHtml = `
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-purple-300/80 mb-2.5">Daily Habits</h4>
+          ${state.habits.length === 0 ? `<p class="text-xs text-zinc-500">No habits configured yet.</p>` : `
+            <div class="space-y-2">
+              ${state.habits.map(h => {
+                const isDone = h.history && h.history[iso];
+                return `
+                  <button onclick="toggleHabitFromDayModal('${h.id}', '${iso}')" class="w-full flex items-center justify-between p-2.5 rounded-xl border transition-all text-left ${isDone ? 'bg-purple-500/20 border-purple-400/50' : 'bg-[#13111c] border-[#261f38] hover:border-purple-500/40'}">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <span class="w-4 h-4 rounded flex items-center justify-center border shrink-0 ${isDone ? 'bg-purple-500 border-purple-300 text-white' : 'border-zinc-600 text-transparent'}">
+                        <i data-lucide="check" class="w-3 h-3 stroke-[3]"></i>
+                      </span>
+                      <span class="text-xs font-medium truncate ${isDone ? 'text-purple-100 line-through' : 'text-white'}">${escapeHtml(h.title)}</span>
+                    </div>
+                    <span class="text-[10px] text-zinc-500 shrink-0">${escapeHtml(h.time)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `;
+
+      bodyHtml += `
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-rose-300/90 mb-2">Goals Due On This Date</h4>
+          ${goalsDue.length === 0 ? `<p class="text-xs text-zinc-500">No goal deadlines on this date.</p>` : `
+            <div class="space-y-2">
+              ${goalsDue.map(g => {
+                const pct = g.target > 0 ? Math.min(100, Math.round((g.current / g.target) * 100)) : 0;
+                return `
+                  <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/25">
+                    <div class="flex items-center justify-between gap-2">
+                      <p class="text-xs font-semibold text-white">${escapeHtml(g.title)}</p>
+                      <span class="text-[10px] font-semibold text-rose-300">${pct}%</span>
+                    </div>
+                    <p class="text-[11px] text-zinc-400 mt-0.5">${g.current} / ${g.target} ${escapeHtml(g.unit || '')}</p>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `;
+
+      bodyHtml += `
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-amber-300/90">Achievements Logged</h4>
+            <button onclick="closeModal('day-modal'); openWinModal(null, '${iso}');" class="text-[11px] text-purple-400 hover:text-purple-300 font-medium">+ Log win</button>
+          </div>
+          ${winsLogged.length === 0 ? `<p class="text-xs text-zinc-500">No wins logged on this date.</p>` : `
+            <div class="space-y-2">
+              ${winsLogged.map(w => `
+                <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25">
+                  <p class="text-xs font-semibold text-white">${escapeHtml(w.title)}</p>
+                  ${w.note ? `<p class="text-[11px] text-zinc-400 mt-1">${escapeHtml(w.note)}</p>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      `;
+
+      document.getElementById('day-modal-body').innerHTML = bodyHtml;
+      openModal('day-modal');
+    }
+
+    function toggleHabitFromDayModal(habitId, iso) {
+      toggleHabitDay(habitId, iso);
+      openDayModal(iso);
+    }
+
+    function renderWins() {
+      document.getElementById('win-filters').innerHTML = CATEGORIES.map(cat => `
+        <button onclick="winFilter='${cat}'; renderWins(); lucide.createIcons();" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors ${winFilter === cat ? 'bg-fuchsia-500 text-white border-fuchsia-400 shadow-lg shadow-fuchsia-500/25' : 'bg-[#13111c] text-zinc-400 border-[#261f38] hover:text-white'}">${cat}</button>
+      `).join('');
+
+      const filtered = (winFilter === 'All' ? state.achievements : state.achievements.filter(w => w.category === winFilter))
+        .sort((a, b) => b.date.localeCompare(a.date));
+      const container = document.getElementById('wins-container');
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="col-span-full glass-card rounded-2xl p-10 text-center text-zinc-500 text-sm">No achievements logged here yet. Celebrate your progress by clicking <strong class="text-white">Log Achievement</strong>.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(w => `
+        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <span class="text-[11px] font-medium px-2.5 py-0.5 rounded-full border ${CATEGORY_STYLES[w.category] || CATEGORY_STYLES.Personal}">${w.category}</span>
+              <div class="flex items-center gap-1">
+                <button onclick="openWinModal('${w.id}')" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-purple-500/15 transition-colors" title="Edit"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                <button onclick="deleteWin('${w.id}')" class="p-1.5 rounded-lg text-zinc-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors" title="Delete"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+              </div>
+            </div>
+            <h3 class="text-base font-semibold text-white leading-snug mb-1.5">${escapeHtml(w.title)}</h3>
+            ${w.note ? `<p class="text-xs text-zinc-400 leading-relaxed">${escapeHtml(w.note)}</p>` : ''}
+          </div>
+          <div class="flex items-center gap-1.5 text-[11px] text-amber-300/90 font-medium pt-2 border-t border-[#261f38]">
+            <i data-lucide="trophy" class="w-3.5 h-3.5"></i>
+            <span>${w.date}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ==================== CRUD ACTIONS ====================
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    // Goals
+    function openGoalModal(id = null) {
+      const form = document.getElementById('goal-form');
+      form.reset();
+      if (id) {
+        const g = state.goals.find(x => x.id === id);
+        if (!g) return;
+        document.getElementById('goal-modal-title').textContent = 'Edit Goal';
+        document.getElementById('goal-id').value = g.id;
+        document.getElementById('goal-title').value = g.title;
+        document.getElementById('goal-category').value = g.category;
+        document.getElementById('goal-deadline').value = g.deadline;
+        document.getElementById('goal-current').value = g.current;
+        document.getElementById('goal-target').value = g.target;
+        document.getElementById('goal-unit').value = g.unit || '';
+      } else {
+        document.getElementById('goal-modal-title').textContent = 'Add New Goal';
+        document.getElementById('goal-id').value = '';
+        document.getElementById('goal-deadline').value = '2027-06-30';
+      }
+      openModal('goal-modal');
+    }
+
+    document.getElementById('goal-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const id = document.getElementById('goal-id').value;
+      const data = {
+        id: id || 'g_' + Date.now(),
+        title: document.getElementById('goal-title').value.trim(),
+        category: document.getElementById('goal-category').value,
+        deadline: document.getElementById('goal-deadline').value,
+        current: parseFloat(document.getElementById('goal-current').value) || 0,
+        target: parseFloat(document.getElementById('goal-target').value) || 100,
+        unit: document.getElementById('goal-unit').value.trim()
+      };
+      if (id) {
+        const idx = state.goals.findIndex(x => x.id === id);
+        if (idx > -1) state.goals[idx] = data;
+        showToast('Goal updated');
+      } else {
+        state.goals.unshift(data);
+        showToast('Goal added');
+      }
+      saveState();
+      closeModal('goal-modal');
+      renderAll();
+    });
+
+    function updateGoalProgress(id, val) {
+      const g = state.goals.find(x => x.id === id);
+      if (!g) return;
+      g.current = Math.max(0, parseFloat(val) || 0);
+      saveState();
+      renderGoals();
+      renderOverview();
+      renderCalendar();
+      lucide.createIcons();
+    }
+
+    function stepGoal(id, delta) {
+      const g = state.goals.find(x => x.id === id);
+      if (!g) return;
+      g.current = Math.max(0, +(g.current + delta).toFixed(2));
+      saveState();
+      renderAll();
+    }
+
+    function completeGoal(id) {
+      const g = state.goals.find(x => x.id === id);
+      if (!g) return;
+      g.current = g.target;
+      saveState();
+      renderAll();
+      showToast('Goal marked complete!');
+    }
+
+    function deleteGoal(id) {
+      state.goals = state.goals.filter(x => x.id !== id);
+      saveState();
+      renderAll();
+      showToast('Goal deleted');
+    }
+
+    // Habits
+    function openHabitModal(id = null) {
+      const form = document.getElementById('habit-form');
+      form.reset();
+      if (id) {
+        const h = state.habits.find(x => x.id === id);
+        if (!h) return;
+        document.getElementById('habit-modal-title').textContent = 'Edit Habit';
+        document.getElementById('habit-id').value = h.id;
+        document.getElementById('habit-title').value = h.title;
+        document.getElementById('habit-time').value = h.time;
+      } else {
+        document.getElementById('habit-modal-title').textContent = 'Add Daily Habit';
+        document.getElementById('habit-id').value = '';
+      }
+      openModal('habit-modal');
+    }
+
+    document.getElementById('habit-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const id = document.getElementById('habit-id').value;
+      const title = document.getElementById('habit-title').value.trim();
+      const time = document.getElementById('habit-time').value;
+      if (id) {
+        const h = state.habits.find(x => x.id === id);
+        if (h) { h.title = title; h.time = time; }
+        showToast('Habit updated');
+      } else {
+        state.habits.push({ id: 'h_' + Date.now(), title, time, history: {} });
+        showToast('Habit added');
+      }
+      saveState();
+      closeModal('habit-modal');
+      renderAll();
+    });
+
+    function toggleHabitDay(id, isoDate) {
+      const h = state.habits.find(x => x.id === id);
+      if (!h) return;
+      if (!h.history) h.history = {};
+      if (h.history[isoDate]) delete h.history[isoDate];
+      else h.history[isoDate] = true;
+      saveState();
+      renderAll();
+    }
+
+    function deleteHabit(id) {
+      state.habits = state.habits.filter(x => x.id !== id);
+      saveState();
+      renderAll();
+      showToast('Habit deleted');
+    }
+
+    // Achievements / Wins
+    function openWinModal(id = null, presetDate = null) {
+      const form = document.getElementById('win-form');
+      form.reset();
+      if (id) {
+        const w = state.achievements.find(x => x.id === id);
+        if (!w) return;
+        document.getElementById('win-modal-title').textContent = 'Edit Achievement';
+        document.getElementById('win-id').value = w.id;
+        document.getElementById('win-title').value = w.title;
+        document.getElementById('win-category').value = w.category;
+        document.getElementById('win-date').value = w.date;
+        document.getElementById('win-note').value = w.note || '';
+      } else {
+        document.getElementById('win-modal-title').textContent = 'Log Achievement';
+        document.getElementById('win-id').value = '';
+        document.getElementById('win-date').value = presetDate || getTodayISO();
+      }
+      openModal('win-modal');
+    }
+
+    document.getElementById('win-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const id = document.getElementById('win-id').value;
+      const data = {
+        id: id || 'w_' + Date.now(),
+        title: document.getElementById('win-title').value.trim(),
+        category: document.getElementById('win-category').value,
+        date: document.getElementById('win-date').value,
+        note: document.getElementById('win-note').value.trim()
+      };
+      if (id) {
+        const idx = state.achievements.findIndex(x => x.id === id);
+        if (idx > -1) state.achievements[idx] = data;
+        showToast('Achievement updated');
+      } else {
+        state.achievements.unshift(data);
+        showToast('Achievement logged!');
+      }
+      saveState();
+      closeModal('win-modal');
+      renderAll();
+    });
+
+    function deleteWin(id) {
+      state.achievements = state.achievements.filter(x => x.id !== id);
+      saveState();
+      renderAll();
+      showToast('Achievement removed');
+    }
+
+    // ==================== BACKUP / RESTORE ====================
+    function openDataModal() {
+      openModal('data-modal');
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `2027-horizon-backup-${getTodayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup exported');
+    }
+
+    function importData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && Array.isArray(parsed.goals) && Array.isArray(parsed.habits) && Array.isArray(parsed.achievements)) {
+            state = parsed;
+            saveState();
+            renderAll();
+            closeModal('data-modal');
+            showToast('Backup restored successfully');
+          } else {
+            showToast('Invalid backup file format');
+          }
+        } catch (err) {
+          showToast('Could not parse JSON file');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function loadSampleData(notify = false) {
+      state = generateSampleData();
+      saveState();
+      renderAll();
+      closeModal('data-modal');
+      if (notify) showToast('2027 sample data loaded');
+    }
+
+    function clearAllData() {
+      state = { goals: [], habits: [], achievements: [] };
+      saveState();
+      renderAll();
+      closeModal('data-modal');
+      showToast('All data cleared');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    // ==================== INIT ====================
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Close modals on backdrop click
+    document.querySelectorAll('[id$="-modal"]').forEach(modal => {
+      modal.addEventListener('click', e => {
+        if (e.target === modal) closeModal(modal.id);
+      });
+    });
+
+    loadState();
+    switchTab('overview');
+  </script>
+</body>
+</html>
